@@ -1,9 +1,5 @@
 pipeline {
     agent any
-    tools {
-        maven 'Maven 3.5.2'
-        jdk 'jdk1.8.0_151'
-    }
     stages {
         stage('Build') {
             steps { sh 'mvn compile' }
@@ -27,17 +23,10 @@ pipeline {
         stage('Package') {
             steps { sh 'mvn package -DskipTests' }
         }
-        stage('Deploy Nexus') {
-            steps { sh 'mvn deploy -DskipTests' }
-        }
     }
     post {
         failure {
-            emailext (
-                subject: "ECHEC BUILD: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-                body: "Le build a echoue. Voir : ${env.BUILD_URL}",
-                to: 'admin@example.com'
-            )
+            echo "Build echoue !"
         }
     }
 }
